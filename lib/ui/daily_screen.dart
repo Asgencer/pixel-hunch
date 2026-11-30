@@ -309,23 +309,31 @@ class _StatusRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = Theme.of(context).textTheme.labelLarge;
+    // Each item shrinks to fit on narrow phones instead of overflowing.
+    Widget fit(Widget child) => Flexible(
+          child: FittedBox(fit: BoxFit.scaleDown, child: child),
+        );
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text('Revealed $revealedPercent%', style: style),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('Guesses ', style: style),
-            for (var i = 0; i < Scoring.maxGuesses; i++)
-              Icon(
-                i < guessesLeft ? Icons.circle : Icons.circle_outlined,
-                size: 12,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-          ],
+        fit(Text('Revealed $revealedPercent%', style: style)),
+        const SizedBox(width: 8),
+        fit(
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('Guesses ', style: style),
+              for (var i = 0; i < Scoring.maxGuesses; i++)
+                Icon(
+                  i < guessesLeft ? Icons.circle : Icons.circle_outlined,
+                  size: 12,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+            ],
+          ),
         ),
-        Text('Mistakes $mistakes', style: style),
+        const SizedBox(width: 8),
+        fit(Text('Mistakes $mistakes', style: style)),
       ],
     );
   }
