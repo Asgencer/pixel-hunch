@@ -54,6 +54,27 @@ class PuzzleSession {
   /// Points earned, or null until the picture is guessed.
   int? get points => _points;
 
+  /// True when every picture cell in [row] has been painted, so its clue
+  /// can be dimmed.
+  bool rowDone(int row) {
+    for (var c = 0; c < picture.width; c++) {
+      if (picture.isFilled(row, c) && _marks[row][c] != Mark.filled) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /// Same as [rowDone], for a column.
+  bool columnDone(int column) {
+    for (var r = 0; r < picture.height; r++) {
+      if (picture.isFilled(r, column) && _marks[r][column] != Mark.filled) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   /// Paints a cell. Returns true when the paint was correct.
   bool paint(int row, int column) {
     if (isOver || _marks[row][column] != Mark.blank) return false;

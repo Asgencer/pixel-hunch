@@ -8,13 +8,13 @@
 build/
 coverage/
 
-# Platform folders are generated in CI with `flutter create` for now.
+# Native platform folders are generated with `flutter create` for now.
+# The web folder is kept: it holds the app name, icons and install settings.
 /android/
 /ios/
 /linux/
 /macos/
 /windows/
-/web/
 .metadata
 
 # Editors

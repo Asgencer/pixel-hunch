@@ -61,6 +61,17 @@ void main() {
       expect(session.points, isNull);
     });
 
+    test('a row or column is done once all its picture cells are painted', () {
+      final session = PuzzleSession(plus);
+      expect(session.rowDone(2), isTrue, reason: 'row 2 has no picture cells');
+      expect(session.rowDone(0), isFalse);
+      session.paint(0, 1);
+      expect(session.rowDone(0), isTrue);
+      expect(session.columnDone(1), isFalse);
+      session.paint(1, 1);
+      expect(session.columnDone(1), isTrue);
+    });
+
     test('blank guesses are ignored', () {
       final session = PuzzleSession(plus);
       expect(session.guess('  '), GuessResult.notAllowed);
