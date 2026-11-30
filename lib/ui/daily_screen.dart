@@ -12,10 +12,14 @@ import 'how_to_play.dart';
 
 /// Today's puzzle: the same picture for everyone on the same date.
 class DailyScreen extends StatefulWidget {
-  const DailyScreen({super.key, this.today});
+  const DailyScreen({super.key, this.today, this.loadPuzzleFile});
 
   /// The date to play. Defaults to now; tests pass a fixed date.
   final DateTime? today;
+
+  /// Reads the daily puzzle file. Defaults to the bundled asset; tests read
+  /// the file from disk instead.
+  final Future<String> Function()? loadPuzzleFile;
 
   @override
   State<DailyScreen> createState() => _DailyScreenState();
@@ -44,7 +48,7 @@ class _DailyScreenState extends State<DailyScreen> {
 
   Future<void> _load() async {
     try {
-      final json = await rootBundle.loadString('assets/puzzles/daily.json');
+      final json = await (widget.loadPuzzleFile ?? _loadBundledPuzzles)();
       final picture = pictureForNumber(_number, parsePictures(json));
       final saved = await ResultStore.load(_number);
       final firstVisit = await ResultStore.isFirstVisit();
@@ -54,11 +58,15 @@ class _DailyScreenState extends State<DailyScreen> {
         _result = saved;
       });
       if (firstVisit) await showHowToPlay(context);
-    } catch (_) {
+    } catch (error, stack) {
+      debugPrint('Loading the daily puzzle failed: $error\n$stack');
       if (!mounted) return;
       setState(() => _loadError = "Could not load today's picture.");
     }
   }
+
+  static Future<String> _loadBundledPuzzles() =>
+      rootBundle.loadString('assets/puzzles/daily.json');
 
   void _tapCell(int row, int column) {
     final session = _session;
