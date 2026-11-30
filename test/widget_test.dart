@@ -10,6 +10,10 @@ Future<String> _readDailyPuzzles() async =>
     File('assets/puzzles/daily.json').readAsStringSync();
 
 Future<void> _startApp(WidgetTester tester, DateTime day) async {
+  // A phone-sized screen, so the whole puzzle fits without scrolling.
+  tester.view.physicalSize = const Size(1170, 2532);
+  tester.view.devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
   await tester.pumpWidget(
     PixelHunchApp(today: day, loadPuzzleFile: _readDailyPuzzles),
   );

@@ -196,36 +196,39 @@ class _DailyScreenState extends State<DailyScreen> {
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520),
-        child: ListView(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
-          children: [
-            _StatusRow(
-              revealedPercent: result != null
-                  ? result.revealedPercent
-                  : session.revealedPercent,
-              guessesLeft: result != null
-                  ? Scoring.maxGuesses - result.wrongGuesses
-                  : session.guessesLeft,
-              mistakes: session.mistakes,
-            ),
-            const SizedBox(height: 16),
-            Board(
-              session: session,
-              showSolution: result != null,
-              onTapCell: result != null ? null : _tapCell,
-              onLongPressCell: result != null ? null : _longPressCell,
-            ),
-            const SizedBox(height: 20),
-            if (result != null)
-              _FinishedPanel(
-                answer: session.picture.displayName,
-                result: result,
-                nextNumber: _number + 1,
-                onShare: () => _share(result),
-              )
-            else
-              ..._buildControls(session),
-          ],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _StatusRow(
+                revealedPercent: result != null
+                    ? result.revealedPercent
+                    : session.revealedPercent,
+                guessesLeft: result != null
+                    ? Scoring.maxGuesses - result.wrongGuesses
+                    : session.guessesLeft,
+                mistakes: session.mistakes,
+              ),
+              const SizedBox(height: 16),
+              Board(
+                session: session,
+                showSolution: result != null,
+                onTapCell: result != null ? null : _tapCell,
+                onLongPressCell: result != null ? null : _longPressCell,
+              ),
+              const SizedBox(height: 20),
+              if (result != null)
+                _FinishedPanel(
+                  answer: session.picture.displayName,
+                  result: result,
+                  nextNumber: _number + 1,
+                  onShare: () => _share(result),
+                )
+              else
+                ..._buildControls(session),
+            ],
+          ),
         ),
       ),
     );
