@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../core/picture.dart';
 import '../core/puzzle_session.dart';
 
 /// The puzzle grid with its clues: column clues on top, row clues on the
@@ -135,7 +136,11 @@ class Board extends StatelessWidget {
         width: size,
         height: size,
         decoration: BoxDecoration(
-          color: mark == Mark.filled ? scheme.primary : scheme.surface,
+          // A correctly painted cell shows the picture's own colour, which
+          // makes the picture much easier to recognise early.
+          color: mark == Mark.filled
+              ? Color(picture.colorAt(row, column) ?? Picture.defaultColor)
+              : scheme.surface,
           border: border,
         ),
         child: mark == Mark.crossed

@@ -7,7 +7,7 @@ A daily pixel puzzle. Everyone gets the same hidden picture each day. Paint the 
 ## How to play
 
 - **Clues:** the numbers beside each row and above each column give the lengths of the filled runs in that line, in order. `3 1` means a run of three, a gap, then a single cell.
-- **Painting:** paint a cell you think is filled. A wrong paint is a mistake and the cell is crossed out for you, so the picture you see is always correct.
+- **Painting:** paint a cell you think is filled. A correct cell turns the picture's real colour, so a red heart or a green tree starts to show early. A wrong paint is a mistake and the cell is crossed out for you, so the picture you see is always correct.
 - **Guessing:** guess at any time. You have three guesses per picture.
 - **Sharing:** your result can be shared without spoiling the picture:
 
@@ -42,7 +42,7 @@ Pixel Hunch #12
   - `guess.dart`: matching guesses against accepted answers. It forgives case, punctuation, plurals, spaces and one missing or extra letter, but not a swapped letter, so "mouse" never counts as "house".
   - `daily.dart`: maps a calendar date to a puzzle number. It counts calendar days, so a daylight-saving change cannot skip or repeat a puzzle.
   - `arcade.dart`: the timed arcade run.
-- **Pictures** live in `assets/puzzles/*.json`. A test runs the solver on every picture and fails if any of them would need guessing to finish. That guarantees every shipped puzzle has exactly one solution and can be solved by logic alone. Another test checks that no picture's answer is accepted for a different picture.
+- **Pictures** live in `assets/puzzles/*.json` as rows of letters with a small colour palette (`.` is empty). A test runs the solver on every picture and fails if any of them would need guessing to finish. That guarantees every shipped puzzle has exactly one solution and can be solved by logic alone. Other tests check that no picture's answer is accepted for a different picture and that every colour is dark enough to see on the white board.
 
 ## Running it
 

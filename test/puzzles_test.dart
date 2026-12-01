@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pixel_hunch/core/clues.dart';
@@ -29,6 +30,15 @@ void main() {
           expect(result.contradiction, isFalse);
           expect(result.unknownCount, 0,
               reason: '${picture.id} needs guessing to solve');
+        });
+
+        test('${picture.id} colours stand out on a white board', () {
+          for (final row in picture.colors) {
+            for (final color in row.whereType<int>()) {
+              expect(_luminance(color), lessThan(0.6),
+                  reason: '${color.toRadixString(16)} is too light to see');
+            }
+          }
         });
 
         test('${picture.id} accepts its own answers', () {
@@ -66,4 +76,14 @@ void main() {
     final shared = arcade.where((p) => dailyIds.contains(p.id));
     expect(shared, isEmpty);
   });
+}
+
+/// Relative luminance (WCAG), 0 for black and 1 for white.
+double _luminance(int argb) {
+  double channel(int shift) {
+    final v = ((argb >> shift) & 0xFF) / 255;
+    return v <= 0.04045 ? v / 12.92 : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
+  }
+
+  return 0.2126 * channel(16) + 0.7152 * channel(8) + 0.0722 * channel(0);
 }
